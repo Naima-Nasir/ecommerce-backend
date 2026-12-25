@@ -10,6 +10,7 @@ const nodemailer = require("nodemailer");
 const { BrevoClient } = require("@getbrevo/brevo");
 const app = express();
 const fs = require("fs");
+const path = require("path");
 app.use(cors());
 app.use(express.json());
 
@@ -22,10 +23,12 @@ const db = mysql.createConnection({
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
-  port: process.env.DB_PORT,
+  port: Number(process.env.DB_PORT || 4000),
   charset: "utf8mb4",
   ssl: {
-    ca: fs.readFileSync("C:/Users/User/Downloads/ca.pem")
+    ca: fs.readFileSync(
+      path.join(__dirname, "certs", "isrgrootx1.pem")
+    )
   }
 });
 db.connect((err) => {
